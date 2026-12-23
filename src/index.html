@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#4da3ff" />
+  <title>มาย รถไฟ · May Train</title>
+  <link rel="stylesheet" href="/train/style.css" />
+</head>
+<body>
+  <div id="hud">
+    <div class="hud-top">
+      <div class="coin-chip" id="coin-chip"><span class="coin-ic">🪙</span><span id="coin-val">0</span></div>
+      <div class="plot-chip" id="plot-chip">ที่ดิน / Plot</div>
+      <div class="mode-chip" id="where-chip">คุณอยู่ / You are: …</div>
+      <div class="mode-chip" id="net-chip">กำลังเชื่อม… / Connecting…</div>
+    </div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="name-modal" class="modal show">
+    <form class="panel" id="name-form" action="javascript:void(0)" method="post">
+      <h2>มาย รถไฟ · May Train</h2>
+      <p>ตั้งชื่อของคุณ / Choose your name</p>
+      <input id="name-input" maxlength="16" placeholder="ชื่อ / Name" autocomplete="nickname" enterkeyhint="done" autocapitalize="words" autocorrect="off" spellcheck="false" />
+      <button id="name-ok" class="primary" type="submit">เริ่มเล่น / Play</button>
+    </form>
+  </div>
+
+  <div id="reset-modal" class="modal" hidden>
+    <form class="panel" id="reset-form" action="javascript:void(0)">
+      <h2>เริ่มใหม่ / Start Over</h2>
+      <p>รางในที่ดินของคุณจะกลับเป็นวงเริ่มต้น ไม่คืนเหรียญของชิ้นที่รื้อ และยังใช้ที่ดินเดิม / Your tracks reset to the starter loop (no refunds). You keep this plot.</p>
+      <button type="button" id="reset-keep" class="primary">เก็บเงินไว้ / Keep my coins</button>
+      <button type="button" id="reset-fresh" class="danger">เริ่มเงินใหม่ 50 / Fresh 50 coins</button>
+      <button type="button" id="reset-cancel" class="ghost">ยกเลิก / Cancel</button>
+    </form>
+  </div>
+
+  <div id="shop" class="sheet hidden">
+    <div class="sheet-head">
+      <h2>ร้านค้า / Shop</h2>
+      <button type="button" id="shop-close" class="icon-btn">✕</button>
+    </div>
+    <div class="shop-tabs">
+      <button type="button" id="tab-tracks" class="shop-tab on">ราง / Tracks</button>
+      <button type="button" id="tab-upgrades" class="shop-tab">อัปเกรด / Upgrades</button>
+    </div>
+    <div id="shop-list"></div>
+  </div>
+
+  <div id="build-bar" class="hidden">
+    <div id="build-hint">แตะช่องบนที่ดินของคุณเพื่อวาง / Tap a tile on your plot</div>
+    <div id="build-tools"></div>
+    <button type="button" id="btn-rotate" class="tool">หมุน / Rotate</button>
+    <button type="button" id="btn-remove" class="tool danger">รื้อ (คืน 50%) / Remove (50% back)</button>
+  </div>
+
+  <div id="help" class="help hidden"></div>
+
+  <div id="mobile-controls">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <div id="btn-col">
+      <div id="btn-jump-row">
+        <button type="button" id="btn-jump" class="act">กระโดด<br>Jump</button>
+        <button type="button" id="btn-flip" class="act">ตีลังกา<br>Flip</button>
+      </div>
+      <button type="button" id="btn-ride" class="act gold">ขึ้นรถไฟ<br>Ride</button>
+      <button type="button" id="btn-build" class="act">สร้าง<br>Build</button>
+      <button type="button" id="btn-shop" class="act">ร้านค้า<br>Shop</button>
+    </div>
+  </div>
+
+  <canvas id="c"></canvas>
+  <script src="/train/game.js"></script>
+</body>
+</html>
